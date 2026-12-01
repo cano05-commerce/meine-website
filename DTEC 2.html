@@ -1,0 +1,1394 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+
+<!-- ====================================================================
+     SPARRECHNER: HIER DIE PREISE ANPASSEN
+     Nur die vier Werte rechts vom Doppelpunkt ändern, sonst nichts.
+     Rechnung und Hinweistext auf der Seite übernehmen sie automatisch.
+     Kommazahlen mit Punkt schreiben, zum Beispiel 12.5 für 12,5 Cent.
+     ==================================================================== -->
+<script>
+  var SPARRECHNER = {
+    stand: "November 2026",    // Monat und Jahr, aus dem die Preise stammen
+    gas: 12,                   // Cent je kWh Gas
+    heizoel: 16,               // Cent je kWh Heizöl (Preis für 100 Liter in Euro, geteilt durch 10)
+    waermepumpenstrom: 25      // Cent je kWh Wärmepumpenstrom
+  };
+</script>
+<!-- ==================== ENDE DER PREISE ==================== -->
+
+<!-- Entwurf: Die folgende Zeile vor dem Start entfernen, damit Suchmaschinen die Seite finden. -->
+<meta name="robots" content="noindex, nofollow">
+<title>DTec GmbH | Heizung, Sanitär und Klima in Osnabrück</title>
+<meta name="description" content="DTec ist Ihr Meisterbetrieb in Osnabrück für Heizung, Wärmepumpen, Bad, Sanitär, Lüftung und Klima. Mit Notdienst: 0152 05 39 12 08.">
+<meta name="theme-color" content="#2E2D2D">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%23434242'/%3E%3Cpath d='M20 13h12a17 17 0 0 1 0 34H20z' fill='none' stroke='%23fff' stroke-width='7' stroke-linejoin='round'/%3E%3Cpath d='M12 57h40' stroke='%23CF142B' stroke-width='5'/%3E%3C/svg%3E">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "HVACBusiness",
+  "name": "DTec GmbH",
+  "url": "https://www.dtec-os.de",
+  "telephone": "+4915205391208",
+  "email": "info@dtec-os.de",
+  "address": {
+    "@type": "PostalAddress",
+    "streetAddress": "Rawiestraße 8",
+    "postalCode": "49084",
+    "addressLocality": "Osnabrück",
+    "addressRegion": "Niedersachsen",
+    "addressCountry": "DE"
+  },
+  "areaServed": "Osnabrück und Umgebung"
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "mainEntity": [
+    {
+      "@type": "Question",
+      "name": "In welchem Gebiet ist DTec unterwegs?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "In Osnabrück und Umgebung. Wenn Sie unsicher sind, ob wir zu Ihnen kommen, rufen Sie kurz an."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Arbeiten Sie auch für Betriebe?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Ja. Wir arbeiten für Privathaushalte genauso wie für Gewerbekunden."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Was mache ich, wenn die Heizung ausfällt oder ein Rohr verstopft ist?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Rufen Sie unseren Notdienst an: 0152 05 39 12 08. Wir klären am Telefon, wie es weitergeht."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Funktioniert eine Wärmepumpe auch im Altbau?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Oft ja. Entscheidend ist, wie viel Wärme Ihr Haus braucht und mit welcher Temperatur die Heizkörper auskommen. Genau das klären wir mit einer Heizlastberechnung."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Kann ich eine Fußbodenheizung nachträglich einbauen lassen?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Ja. Wir fräsen die Kanäle für die Heizrohre direkt in den vorhandenen Estrich. Ob Ihr Boden dafür geeignet ist, sehen wir uns vor Ort an."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Welche Geräte bauen Sie ein?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "Wir sind Vaillant-Fachpartner und bauen Geräte von Vaillant ein: Wärmepumpen, Gas-, Öl- und Elektroheizungen, Speicher, Regelungen, Lüftung und Solartechnik."
+      }
+    }
+  ]
+}
+</script>
+<style>
+  :root {
+    --keramik: #F4F4F4;
+    --weiss: #FFFFFF;
+    --tinte: #434242;
+    --tinte-weich: #6B6A6A;
+    --vorlauf: #CF142B;
+    --vorlauf-dunkel: #A81022;
+    --ruecklauf: #8C8B8B;
+    --stahl: #D8D7D7;
+    --stahl-dunkel: #8C8B8B;
+    /* Arial für alles. Auf Geräten ohne Arial greifen die nahezu gleichen Ersatzschriften. */
+    --din: Arial, Helvetica, "Liberation Sans", Arimo, sans-serif;
+    --text: Arial, Helvetica, "Liberation Sans", Arimo, sans-serif;
+    --rand: clamp(1.25rem, 4vw, 3rem);
+    --breite: 74rem;
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--keramik);
+    color: var(--tinte);
+    font-family: var(--text);
+    font-size: 1.0625rem;
+    line-height: 1.55;
+  }
+  h1, h2, h3 { font-family: var(--din); font-weight: 700; line-height: 1.05; margin: 0; letter-spacing: -0.005em; }
+  h2 { font-size: clamp(1.9rem, 3.6vw, 2.9rem); max-width: 22ch; }
+  h3 { font-size: 1.45rem; }
+  p { margin: 0; }
+  a { color: inherit; }
+  :focus-visible { outline: 3px solid var(--tinte); outline-offset: 3px; border-radius: 2px; }
+  [id] { scroll-margin-top: 5.5rem; }
+
+  .sprung { position: absolute; left: -999rem; top: 0; z-index: 100; background: #fff; color: var(--tinte); font-weight: 700; padding: 0.75rem 1rem; border-radius: 4px; }
+  .sprung:focus { left: 1rem; top: 1rem; }
+  .innen { max-width: var(--breite); margin: 0 auto; padding-left: var(--rand); padding-right: var(--rand); }
+  .abschnitt { padding-top: clamp(3.5rem, 8vw, 6.5rem); padding-bottom: clamp(3.5rem, 8vw, 6.5rem); }
+  .einleitung { max-width: 38rem; margin-top: 1rem; color: var(--tinte-weich); }
+
+  /* Entwurfshinweis */
+  .entwurf {
+    background: #EDEDED; color: #434242;
+    font-size: 0.875rem; text-align: center; padding: 0.5rem var(--rand);
+  }
+
+  /* Kopf */
+  .kopf {
+    position: sticky; top: 0; z-index: 20;
+    background: rgba(255, 255, 255, 0.97);
+    backdrop-filter: blur(8px);
+    border-bottom: 1px solid var(--stahl);
+    color: var(--tinte);
+  }
+  .kopf .innen { display: flex; align-items: center; gap: 2rem; min-height: 4.5rem; }
+  .marke { text-decoration: none; display: flex; align-items: center; gap: 0.75rem; }
+  .marke .logo { display: block; }
+  .marke .logo svg { display: block; height: 2.4rem; width: auto; }
+  .marke strong { font-family: var(--din); font-size: 1.9rem; line-height: 1; letter-spacing: 0.01em; }
+  .marke .marke-zusatz { display: none; }
+  .marke { margin-right: auto; }
+  .menue { display: flex; gap: 1.4rem; }
+  .menue-knopf { display: none; align-items: center; gap: 0.5rem; font: inherit; font-weight: 700; color: var(--tinte); background: transparent; border: 2px solid var(--tinte); border-radius: 4px; padding: 0.55rem 0.85rem; cursor: pointer; }
+  .menue-knopf svg { width: 1.2rem; height: 1.2rem; }
+  .menue a { text-decoration: none; font-weight: 600; font-size: 1rem; padding: 0.5rem 0; border-bottom: 2px solid transparent; white-space: nowrap; }
+  .kopf .knopf { white-space: nowrap; }
+  .menue a:hover { border-bottom-color: #CF142B; }
+
+  .knopf {
+    display: inline-flex; align-items: center; justify-content: center; gap: 0.6rem;
+    font-family: var(--text); font-weight: 700; font-size: 1.0625rem; line-height: 1.2;
+    padding: 0.95rem 1.4rem; border-radius: 4px; border: 2px solid transparent;
+    text-decoration: none; cursor: pointer;
+  }
+  .knopf-rot { background: var(--vorlauf); color: #fff; }
+  .knopf-rot:hover { background: var(--vorlauf-dunkel); }
+  .knopf-linie { border-color: var(--tinte); color: var(--tinte); background: transparent; }
+  .knopf-linie:hover { background: var(--tinte); color: #fff; }
+  .knopf-hell { border-color: #fff; color: #fff; background: transparent; }
+  .knopf-hell:hover { background: #fff; color: var(--tinte); }
+  .knopf-klein { padding: 0.65rem 1rem; font-size: 1rem; }
+  .knopf svg { width: 1.15em; height: 1.15em; flex: none; }
+
+  /* Hero */
+  .hero {
+    --w: 1;
+    --rot-hell: #CF142B; --blau-hell: #8C8B8B;
+    --raum: #FFF1E3; --linie: #434242; --geraet: #FFFFFF; --titel: #FFFFFF;
+    position: relative; overflow: hidden; color: #fff;
+    background: linear-gradient(#2E2D2D, #434242);
+  }
+  @supports (color: color-mix(in srgb, red 50%, blue)) {
+    .hero {
+      --raum: color-mix(in srgb, #FFF1E3 calc(var(--w) * 100%), #3A3939);
+      --linie: color-mix(in srgb, #434242 calc(clamp(0, (var(--w) - 0.3) * 8, 1) * 100%), #CFCFCF);
+      --geraet: color-mix(in srgb, #FFFFFF calc(var(--w) * 100%), #4A4949);
+      --titel: color-mix(in srgb, #FFFFFF calc(var(--w) * 100%), #CFCFCF);
+    }
+  }
+  .hero :focus-visible { outline-color: #FFFFFF; }
+  .hero .innen {
+    display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr);
+    gap: clamp(1rem, 3vw, 3rem); align-items: end;
+    padding-top: clamp(2rem, 5vw, 4rem);
+    min-height: min(44rem, calc(100vh - 7rem));
+  }
+  .hero-text { position: relative; z-index: 2; align-self: center; padding-bottom: clamp(4.5rem, 9vw, 7.5rem); }
+  .hero h1 { font-size: clamp(3.5rem, 7.8vw, 6.75rem); line-height: 0.92; letter-spacing: -0.02em; color: var(--titel); }
+  .hero h1 .zeile { display: block; white-space: nowrap; }
+  .hero h1 .h1-zusatz { display: block; font-size: clamp(1.2rem, 2vw, 1.45rem); line-height: 1.2; letter-spacing: 0; color: #fff; margin-top: 1.1rem; }
+  .hero .einleitung { color: #D9D9D9; font-size: 1.15rem; max-width: 30rem; margin-top: 0.75rem; }
+  .hero-knoepfe { display: flex; flex-wrap: wrap; gap: 0.85rem; margin-top: 2rem; }
+  .belege { list-style: none; padding: 0; margin: 2.25rem 0 0; display: flex; flex-wrap: wrap; row-gap: 0.5rem; }
+  .belege li { font-weight: 600; font-size: 0.975rem; padding: 0 1.1rem; border-left: 2px solid rgba(255, 255, 255, 0.3); }
+  .belege li:first-child { padding-left: 0; border-left: 0; }
+
+  .buehne { position: relative; margin-right: calc(-1 * clamp(0px, (100vw - 74rem) / 2 - 1rem, 4.5rem)); }
+  .schema { width: 100%; height: auto; display: block; overflow: visible; }
+  .schema .halo { opacity: calc(var(--w) * 0.6); }
+  .schema .flocke { fill: #fff; opacity: 0.5; animation: schnee linear infinite; }
+  .schema .boden { fill: #F1F1F1; }
+  .schema .raum { fill: var(--raum); }
+  .schema .aussen { fill: none; stroke: #EDEDED; stroke-width: 2.5; stroke-linejoin: round; stroke-linecap: round; }
+  .schema .innen-linie { fill: none; stroke: var(--linie); stroke-width: 2; stroke-linejoin: round; stroke-linecap: round; }
+  .schema .kasten { fill: #555454; stroke: #EDEDED; stroke-width: 2.5; stroke-linejoin: round; }
+  .schema .geraet { fill: var(--geraet); stroke: var(--linie); stroke-width: 2; stroke-linejoin: round; }
+  .schema .luefter { transform-box: fill-box; transform-origin: center; animation: drehen 3s linear infinite; }
+  .schema .rohr { fill: none; stroke-width: 3.5; stroke-linejoin: round; stroke-dasharray: 1; stroke-dashoffset: 1; animation: ziehen 1.6s ease-out 0.7s forwards; }
+  .schema .rot { stroke: var(--rot-hell); }
+  .schema .blau { stroke: var(--blau-hell); animation-delay: 1.6s; }
+  .schema .fluss { fill: none; stroke: #fff; stroke-width: 1.5; stroke-linecap: round; stroke-dasharray: 2 16; opacity: calc(var(--w) * 0.7); animation: fliessen 1.1s linear infinite; }
+  .schema .luft { fill: none; stroke: var(--linie); stroke-width: 2.5; stroke-dasharray: 5 5; stroke-linecap: round; }
+  .schema .abluft { fill: none; stroke: #EDEDED; stroke-width: 2; stroke-linecap: round; }
+  .schema .tropfen { stroke: var(--blau-hell); stroke-width: 2; stroke-linecap: round; }
+  .schema text { font-family: var(--din); font-size: 14px; font-weight: 700; }
+  .schema .t-boden { fill: #434242; }
+  .schema .t-himmel { fill: #EDEDED; }
+  .schema .t-innen { fill: var(--linie); }
+  .schema a { cursor: pointer; }
+  .schema a:hover text, .schema a:focus-visible text { text-decoration: underline; }
+  @keyframes ziehen { to { stroke-dashoffset: 0; } }
+  @keyframes fliessen { to { stroke-dashoffset: -18; } }
+  @keyframes drehen { to { transform: rotate(360deg); } }
+  @keyframes schnee { from { transform: translateY(-620px); } to { transform: translateY(425px); } }
+
+  .regler { position: absolute; z-index: 2; left: 0; top: 31%; width: 24%; min-width: 8.5rem; }
+  .regler label { display: block; font-size: 0.9rem; color: #D9D9D9; }
+  .regler-wert { font-family: var(--din); font-weight: 700; font-size: clamp(2.4rem, 4vw, 3.4rem); line-height: 1; color: var(--titel); white-space: nowrap; }
+  .regler-wert small { font-size: 0.5em; margin-left: 0.15em; }
+  .regler p { font-size: 0.85rem; color: #D9D9D9; line-height: 1.35; }
+  .regler p span { display: block; }
+  .regler input { -webkit-appearance: none; appearance: none; display: block; width: 100%; height: 2rem; margin: 0.35rem 0 0.25rem; background: transparent; cursor: pointer; }
+  .regler input::-webkit-slider-runnable-track { height: 6px; border-radius: 3px; background: linear-gradient(90deg, var(--blau-hell), var(--rot-hell)); }
+  .regler input::-moz-range-track { height: 6px; border-radius: 3px; background: linear-gradient(90deg, var(--blau-hell), var(--rot-hell)); }
+  .regler input::-webkit-slider-thumb { -webkit-appearance: none; width: 1.6rem; height: 1.6rem; margin-top: calc(3px - 0.8rem); border-radius: 50%; background: #fff; border: 4px solid #2E2D2D; box-shadow: 0 0 0 2px #fff; }
+  .regler input::-moz-range-thumb { width: 1.1rem; height: 1.1rem; border-radius: 50%; background: #fff; border: 4px solid #2E2D2D; box-shadow: 0 0 0 2px #fff; }
+
+  /* Einstieg im Sommer */
+  .schema .nur-sommer { display: none; }
+  .schema .kuehl { fill: none; stroke: var(--blau-hell); stroke-width: 2.2; stroke-linecap: round; stroke-dasharray: 3 4; animation: fliessen 0.9s linear infinite; }
+  .hero[data-saison="sommer"] {
+    --raum: #FFFFFF; --linie: #434242; --geraet: #FFFFFF; --titel: #FFFFFF;
+    background: linear-gradient(#3A3939, #5E5D5D);
+  }
+  @supports (color: color-mix(in srgb, red 50%, blue)) {
+    .hero[data-saison="sommer"] {
+      --raum: color-mix(in srgb, #FFFFFF calc(var(--w) * 100%), #F3A6AE);
+      --geraet: color-mix(in srgb, #FFFFFF calc(var(--w) * 100%), #F9D3D7);
+      --titel: color-mix(in srgb, #FFFFFF calc(var(--w) * 100%), #F9D3D7);
+      --linie: #434242;
+    }
+  }
+  .hero[data-saison="sommer"] .schema .nur-winter { display: none; }
+  .hero[data-saison="sommer"] .schema .nur-sommer { display: inline; }
+  .hero[data-saison="sommer"] .schema .boden { fill: #F1F1F1; }
+  .hero[data-saison="sommer"] .schema .kasten { fill: #555454; }
+  .hero[data-saison="sommer"] .schema .rohr.heiz { stroke: #8C8B8B; opacity: 0.6; animation: none; stroke-dashoffset: 0; }
+  .hero[data-saison="sommer"] .schema .fluss.heiz { display: none; }
+  .hero[data-saison="sommer"] .schema .fluss.solar { opacity: 0.8; }
+
+  .saison { position: absolute; z-index: 2; right: clamp(0px, (100vw - 74rem) / 2 - 1rem, 4.5rem); bottom: calc(100% + 0.5rem); display: inline-flex; border: 2px solid rgba(255, 255, 255, 0.45); border-radius: 4px; overflow: hidden; }
+  .saison button { font: inherit; font-weight: 600; font-size: 0.95rem; color: #fff; background: transparent; border: 0; padding: 0.45rem 0.9rem; cursor: pointer; }
+  .saison button[aria-pressed="true"] { background: #fff; color: var(--tinte); }
+  .saison button:focus-visible { outline-offset: -3px; }
+
+  /* Notdienst */
+  .notdienst { background: var(--vorlauf); color: #fff; }
+  .notdienst .innen { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem 2.5rem; padding-top: 1.75rem; padding-bottom: 1.75rem; }
+  .notdienst h2 { font-size: clamp(1.5rem, 2.6vw, 2rem); max-width: none; }
+  .notdienst p { margin-top: 0.3rem; color: #FBE3DF; }
+  .notdienst a.nummer {
+    font-family: var(--din); font-weight: 700; font-size: clamp(1.9rem, 4vw, 2.75rem); line-height: 1;
+    color: #fff; text-decoration: none; white-space: nowrap;
+    display: inline-flex; align-items: center; gap: 0.75rem;
+    border-bottom: 3px solid rgba(255,255,255,0.55); padding-bottom: 0.2rem;
+  }
+  .notdienst a.nummer:hover { border-bottom-color: #fff; }
+  .notdienst a.nummer svg { width: 0.8em; height: 0.8em; }
+  .notdienst :focus-visible { outline-color: #fff; }
+
+  /* Leistungen */
+  .gruppen { display: grid; grid-template-columns: 2fr 1fr; gap: clamp(2rem, 4vw, 3.5rem) clamp(1.5rem, 3vw, 3rem); margin-top: 3rem; }
+  .gruppe.waerme { grid-column: 1 / -1; }
+  .gruppe { border-top: 5px solid var(--stahl-dunkel); padding-top: 1.25rem; }
+  .gruppe.waerme { border-top-color: var(--vorlauf); }
+  .gruppe.wasser { border-top-color: var(--tinte); }
+  .gruppe h3 { font-size: 1.9rem; }
+  .gruppe ul { list-style: none; margin: 1.25rem 0 0; padding: 0; display: grid; column-gap: clamp(1.5rem, 3vw, 3rem); }
+  .gruppe.waerme ul { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .gruppe.wasser ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .gruppe li { break-inside: avoid; padding: 1rem 0; border-top: 1px solid var(--stahl); display: grid; grid-template-columns: 3.5rem minmax(0, 1fr); gap: 1rem; align-items: start; }
+  .zeichen { width: 3.5rem; height: 3.5rem; fill: none; stroke: var(--tinte); stroke-width: 2.2; stroke-linecap: round; stroke-linejoin: round; }
+  .zeichen .rot { stroke: var(--vorlauf); }
+  .zeichen .blau { stroke: var(--ruecklauf); }
+  .gruppe li:target { background: var(--weiss); box-shadow: -0.75rem 0 0 var(--weiss), 0.75rem 0 0 var(--weiss); }
+  .gruppe li strong { display: block; font-size: 1.1rem; }
+  .gruppe li span { display: block; color: var(--tinte-weich); font-size: 0.975rem; margin-top: 0.2rem; }
+  .partner { margin-top: 2.5rem; padding: 1.25rem 1.5rem; background: var(--weiss); border-left: 5px solid var(--tinte); max-width: 52rem; }
+
+  /* Sparrechner */
+  .rechner { background: linear-gradient(#434242, #2E2D2D); color: #fff; }
+  .rechner .einleitung { color: #D9D9D9; }
+  .rechner :focus-visible { outline-color: #FFFFFF; }
+  .rechner-raster { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(2rem, 5vw, 5rem); margin-top: 3rem; align-items: start; }
+  .eingabe fieldset { border: 0; padding: 0; margin: 0; min-width: 0; }
+  .eingabe legend, .schieber-kopf label { font-weight: 600; font-size: 1rem; padding: 0; }
+  .eingabe legend { margin-bottom: 0.7rem; }
+  .schieber-feld { margin: 2.25rem 0; }
+  .wahl { display: flex; flex-wrap: wrap; gap: 0.5rem; }
+  .wahl label { position: relative; cursor: pointer; }
+  .wahl input { position: absolute; inset: 0; opacity: 0; cursor: pointer; margin: 0; }
+  .wahl span { display: block; padding: 0.7rem 1.1rem; border: 2px solid rgba(255, 255, 255, 0.35); border-radius: 4px; font-weight: 600; }
+  .wahl input:checked + span { background: #fff; border-color: #fff; color: var(--tinte); }
+  .wahl input:focus-visible + span { outline: 3px solid #FFFFFF; outline-offset: 3px; }
+  .schieber-kopf { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; }
+  .schieber-kopf output { font-family: var(--din); font-weight: 700; font-size: 1.9rem; line-height: 1; white-space: nowrap; }
+  .schieber { -webkit-appearance: none; appearance: none; display: block; width: 100%; height: 2.25rem; margin: 0.4rem 0 0; background: transparent; cursor: pointer; }
+  .schieber::-webkit-slider-runnable-track { height: 6px; border-radius: 3px; background: rgba(255, 255, 255, 0.35); }
+  .schieber::-moz-range-track { height: 6px; border-radius: 3px; background: rgba(255, 255, 255, 0.35); }
+  .schieber::-webkit-slider-thumb { -webkit-appearance: none; width: 1.7rem; height: 1.7rem; margin-top: calc(3px - 0.85rem); border-radius: 50%; background: #fff; border: 4px solid #2E2D2D; box-shadow: 0 0 0 2px #fff; }
+  .schieber::-moz-range-thumb { width: 1.2rem; height: 1.2rem; border-radius: 50%; background: #fff; border: 4px solid #2E2D2D; box-shadow: 0 0 0 2px #fff; }
+  .schieber-skala { display: flex; justify-content: space-between; font-size: 0.85rem; color: #D9D9D9; }
+  .ergebnis-text { font-size: 1.15rem; color: #D9D9D9; }
+  .ergebnis-zahl { font-family: var(--din); font-weight: 700; font-size: clamp(3.4rem, 8vw, 6rem); line-height: 1; color: #FFFFFF; white-space: nowrap; margin: 0.15rem 0; }
+  .balken { display: grid; gap: 1.1rem; margin: 2rem 0; }
+  .balken-kopf { display: flex; justify-content: space-between; gap: 1rem; font-size: 0.975rem; margin-bottom: 0.35rem; }
+  .balken i { display: block; height: 0.9rem; border-radius: 2px; background: #8C8B8B; transition: width 0.25s ease; }
+  .balken .neu i { background: #CF142B; }
+  .rechner-hinweis { font-size: 0.85rem; color: #BDBDBD; margin-top: 3rem; max-width: 50rem; }
+
+  /* Bad */
+  .weiss { background: var(--weiss); }
+  .bad-raster { display: grid; grid-template-columns: minmax(0, 0.85fr) minmax(0, 1.15fr); gap: clamp(2rem, 5vw, 5rem); align-items: center; }
+  .haken { list-style: none; padding: 0; margin: 1.75rem 0 2rem; max-width: 30rem; }
+  .haken li { position: relative; padding: 0.75rem 0 0.75rem 2.1rem; border-top: 1px solid var(--stahl); font-weight: 600; }
+  .haken li:last-child { border-bottom: 1px solid var(--stahl); }
+  .haken li::before { content: ""; position: absolute; left: 0.2rem; top: 1.1rem; width: 0.95rem; height: 0.5rem; border-left: 3px solid var(--vorlauf); border-bottom: 3px solid var(--vorlauf); transform: rotate(-45deg); }
+  .vergleich { --pos: 50%; position: relative; aspect-ratio: 4 / 3; border-radius: 4px; overflow: hidden; }
+  .vergleich:focus-within { outline: 3px solid var(--tinte); outline-offset: 3px; }
+  .vergleich .platzhalter { position: absolute; inset: 0; }
+  .vergleich .platzhalter b, .vergleich .platzhalter span { max-width: 40%; }
+  .vergleich .nachher { align-items: flex-end; text-align: right; padding-right: 6%; background: repeating-linear-gradient(135deg, #F1F1F1 0 14px, #F8F8F8 14px 28px); }
+  .vergleich .vorher { align-items: flex-start; text-align: left; padding-left: 6%; background: repeating-linear-gradient(45deg, #DCDBDB 0 14px, #E6E5E5 14px 28px); clip-path: inset(0 calc(100% - var(--pos)) 0 0); }
+  .vergleich .schild { position: absolute; top: 0.75rem; background: var(--tinte); color: #fff; font-weight: 700; font-size: 0.85rem; padding: 0.3rem 0.6rem; border-radius: 3px; }
+  .vergleich .schild.links { left: 0.75rem; }
+  .vergleich .schild.rechts { right: 0.75rem; }
+  .griff { position: absolute; top: 0; bottom: 0; left: var(--pos); width: 4px; margin-left: -2px; background: var(--tinte); }
+  .griff::after { content: "\2194"; position: absolute; top: 50%; left: 50%; width: 2.75rem; height: 2.75rem; margin: -1.375rem 0 0 -1.375rem; border-radius: 50%; background: #fff; border: 4px solid var(--tinte); color: var(--tinte); font-size: 1.25rem; font-weight: 700; line-height: 1; display: flex; align-items: center; justify-content: center; }
+  .vergleich input { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; opacity: 0; cursor: ew-resize; }
+
+  /* Ablauf */
+  .schritte { list-style: none; counter-reset: schritt; margin: 3rem 0 0; padding: 0; display: grid; grid-template-columns: repeat(4, 1fr); gap: 0; }
+  .schritte li { counter-increment: schritt; position: relative; padding: 0 1.5rem 0 0; }
+  .schritte li::before {
+    content: counter(schritt);
+    font-family: var(--din); font-weight: 700; font-size: 1.5rem; line-height: 1;
+    display: flex; align-items: center; justify-content: center;
+    width: 3rem; height: 3rem; border-radius: 50%;
+    background: var(--weiss); border: 3.5px solid var(--vorlauf); color: var(--tinte);
+    position: relative; z-index: 1;
+  }
+  .schritte li::after { content: ""; position: absolute; top: calc(1.5rem - 1.75px); left: 3rem; right: 0; height: 3.5px; background: var(--vorlauf); }
+  .schritte li:last-child::after { display: none; }
+  .schritte h3 { margin-top: 1.25rem; }
+  .schritte p { margin-top: 0.5rem; color: var(--tinte-weich); font-size: 0.975rem; max-width: 17rem; }
+
+  /* Über uns */
+  .ueber .innen { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 0.9fr); gap: clamp(2rem, 5vw, 5rem); align-items: start; }
+  .ueber p + p { margin-top: 1rem; }
+  .ueber .fliess { margin-top: 1.5rem; max-width: 36rem; }
+  .fakten { margin: 2rem 0 0; display: grid; grid-template-columns: auto 1fr; gap: 0; max-width: 36rem; }
+  .fakten dt, .fakten dd { margin: 0; padding: 0.7rem 0; border-top: 1px solid var(--stahl); font-size: 0.975rem; }
+  .fakten dt { color: var(--tinte-weich); padding-right: 1.5rem; }
+  .fakten dd { font-weight: 600; }
+
+  /* Platzhalter */
+  .platzhalter {
+    border: 2px dashed var(--stahl-dunkel); border-radius: 4px;
+    background: repeating-linear-gradient(135deg, #E9E9E9 0 14px, #F0F0F0 14px 28px);
+    color: var(--tinte-weich); font-size: 0.95rem; text-align: center;
+    display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 0.35rem; padding: 1.25rem;
+  }
+  .platzhalter b { color: var(--tinte); }
+  .ueber .platzhalter { aspect-ratio: 4 / 5; }
+  .projekte { display: grid; grid-template-columns: 1.4fr 1fr 1fr; gap: 1rem; margin-top: 2.5rem; }
+  .projekte .platzhalter { aspect-ratio: 4 / 3; }
+  .projekte .platzhalter:first-child { aspect-ratio: auto; grid-row: span 1; }
+  .stimmen { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 1rem; }
+  .stimmen .platzhalter { min-height: 9rem; align-items: flex-start; text-align: left; }
+
+  /* Häufige Fragen */
+  .faq-raster { display: grid; grid-template-columns: minmax(0, 0.8fr) minmax(0, 1.2fr); gap: clamp(2rem, 5vw, 5rem); align-items: start; }
+  .faq-raster .knopf { margin-top: 1.75rem; }
+  .faq-liste details { border-top: 1px solid var(--stahl); }
+  .faq-liste details:last-of-type { border-bottom: 1px solid var(--stahl); }
+  .faq-liste summary { list-style: none; cursor: pointer; display: flex; justify-content: space-between; align-items: center; gap: 1.5rem; padding: 1.15rem 0; font-weight: 700; font-size: 1.2rem; line-height: 1.3; }
+  .faq-liste summary::-webkit-details-marker { display: none; }
+  .faq-liste summary::after { content: ""; flex: none; width: 1.1rem; height: 1.1rem; background: linear-gradient(var(--vorlauf), var(--vorlauf)) center / 100% 3px no-repeat, linear-gradient(var(--vorlauf), var(--vorlauf)) center / 3px 100% no-repeat; }
+  .faq-liste details[open] summary::after { background: linear-gradient(var(--vorlauf), var(--vorlauf)) center / 100% 3px no-repeat; }
+  .faq-liste details p { padding: 0 2.6rem 1.3rem 0; color: var(--tinte-weich); max-width: 40rem; }
+  .faq-liste .platzhalter { margin-top: 1.25rem; align-items: flex-start; text-align: left; }
+
+  /* Kontakt */
+  .kontakt { background: var(--tinte); color: #fff; }
+  .kontakt .innen { display: grid; grid-template-columns: minmax(0, 0.9fr) minmax(0, 1.1fr); gap: clamp(2rem, 5vw, 5rem); align-items: start; }
+  .kontakt .einleitung { color: #CFCFCF; }
+  .kontakt :focus-visible { outline-color: #FFFFFF; }
+  .wege { list-style: none; margin: 2.25rem 0 0; padding: 0; }
+  .wege li { padding: 1rem 0; border-top: 1px solid rgba(255,255,255,0.2); }
+  .wege small { display: block; font-size: 0.9rem; color: #CFCFCF; }
+  .wege a, .wege address { font-family: var(--din); font-weight: 700; font-size: 1.5rem; font-style: normal; line-height: 1.2; text-decoration: none; }
+  .wege a:hover { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 4px; }
+
+  .formular { background: var(--weiss); color: var(--tinte); padding: clamp(1.25rem, 3vw, 2.25rem); border-radius: 4px; }
+  .formular h3 { font-size: 1.6rem; }
+  .felder { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-top: 1.25rem; }
+  .feld { display: flex; flex-direction: column; gap: 0.35rem; }
+  .feld.breit { grid-column: 1 / -1; }
+  .feld label { font-weight: 600; font-size: 0.95rem; }
+  .feld label em { font-style: normal; font-weight: 400; color: var(--tinte-weich); }
+  .feld input, .feld select, .feld textarea {
+    font: inherit; color: inherit; background: var(--keramik);
+    border: 1.5px solid var(--stahl-dunkel); border-radius: 4px; padding: 0.75rem 0.85rem; width: 100%;
+  }
+  .feld textarea { min-height: 7.5rem; resize: vertical; }
+  .einwilligung { grid-column: 1 / -1; display: flex; gap: 0.7rem; align-items: flex-start; font-size: 0.9rem; color: var(--tinte-weich); }
+  .einwilligung input { width: 1.2rem; height: 1.2rem; margin-top: 0.15rem; flex: none; accent-color: var(--vorlauf); }
+  .formular .knopf { margin-top: 1.25rem; width: 100%; }
+  .meldung { margin-top: 1rem; padding: 0.85rem 1rem; background: #FBE3E6; border-left: 5px solid #CF142B; font-size: 0.95rem; }
+  .meldung.gut { background: #EDEDED; border-left-color: #434242; }
+  .meldung[hidden] { display: none; }
+  .einwilligung a { color: var(--vorlauf); }
+
+  /* Fuß */
+  .fuss { background: #2E2D2D; color: #CFCFCF; font-size: 0.95rem; }
+  .fuss :focus-visible { outline-color: #FFFFFF; }
+  .fuss-raster { display: grid; grid-template-columns: 1.4fr 1.2fr 1fr 1fr; gap: 2rem; padding-top: 3rem; padding-bottom: 2.5rem; }
+  .fuss-marke { font-family: var(--din); font-size: 1.9rem; line-height: 1; color: #fff; display: block; margin-bottom: 0.6rem; }
+  .fuss h3 { font-size: 1.15rem; color: #fff; margin-bottom: 0.7rem; }
+  .fuss a { color: #fff; text-decoration: none; }
+  .fuss a:hover { text-decoration: underline; text-underline-offset: 3px; }
+  .fuss nav a { display: block; padding: 0.2rem 0; }
+  .fuss p { line-height: 1.7; }
+  .fuss-zeile { border-top: 1px solid rgba(255, 255, 255, 0.14); padding: 1.1rem 0 1.4rem; font-size: 0.85rem; }
+
+  /* Impressum und Datenschutz */
+  .recht { display: none; padding: clamp(2.5rem, 6vw, 5rem) 0; min-height: 70vh; }
+  .recht:target { display: block; }
+  body:has(.recht:target) main { display: none; }
+  .recht .innen { max-width: 50rem; }
+  .recht h1 { font-size: clamp(2.3rem, 5vw, 3.5rem); margin: 1.25rem 0 2rem; }
+  .recht h2 { font-size: 1.5rem; max-width: none; margin: 2.25rem 0 0.6rem; }
+  .recht p, .recht ul, .recht address { max-width: 42rem; font-style: normal; }
+  .recht p + p { margin-top: 0.8rem; }
+  .recht ul { padding-left: 1.25rem; margin: 0.5rem 0; }
+  .recht a { color: var(--vorlauf); }
+  .recht .zurueck { font-weight: 700; }
+  .recht .platzhalter { align-items: flex-start; text-align: left; margin: 1rem 0; max-width: 42rem; }
+
+
+  /* Leiste auf dem Handy */
+  .leiste { display: none; }
+
+  @media (max-width: 72rem) {
+    .kopf .innen { gap: 1.25rem; }
+    .menue { gap: 1rem; }
+    .marke .logo svg { height: 2.1rem; }
+  }
+  @media (max-width: 60rem) {
+    .menue-knopf { display: inline-flex; }
+    .menue { display: none; position: absolute; left: 0; right: 0; top: 100%; flex-direction: column; gap: 0; background: #fff; padding: 0.25rem var(--rand) 1rem; border-bottom: 1px solid var(--stahl); }
+    .kopf.offen .menue { display: flex; }
+    .menue a { padding: 0.9rem 0; font-size: 1.1rem; border-bottom: 1px solid var(--stahl); }
+    .kopf .innen { gap: 0.75rem; }
+    .bad-raster { grid-template-columns: 1fr; }
+    .fuss-raster { grid-template-columns: 1fr 1fr; }
+    .saison { bottom: auto; top: -0.8rem; right: 0; }
+    .saison button { padding: 0.3rem 0.7rem; font-size: 0.85rem; }
+    .hero .innen, .ueber .innen, .kontakt .innen, .rechner-raster, .faq-raster { grid-template-columns: 1fr; }
+    .hero .innen { min-height: 0; }
+    .hero-text { padding-bottom: 0; }
+    .buehne { margin-top: 2.5rem; margin-right: 0; max-width: 36rem; }
+    .regler { position: static; width: auto; display: grid; grid-template-columns: auto 1fr; column-gap: 1.25rem; align-items: center; margin-bottom: 1.5rem; max-width: 26rem; }
+    .regler label { grid-column: 1 / -1; }
+    .regler p { grid-column: 1 / -1; }
+    .gruppen { grid-template-columns: 1fr; }
+    .gruppe.waerme ul, .gruppe.wasser ul { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .schritte { grid-template-columns: 1fr; gap: 0; }
+    .schritte li { padding: 0 0 2rem 4.25rem; }
+    .schritte li::before { position: absolute; left: 0; top: 0; }
+    .schritte li::after { top: 3rem; bottom: 0; left: calc(1.5rem - 1.75px); right: auto; width: 3.5px; height: auto; }
+    .schritte h3 { margin-top: 0; padding-top: 0.6rem; }
+    .schritte p { max-width: 30rem; }
+    .ueber .platzhalter { aspect-ratio: 16 / 10; }
+  }
+  @media (max-width: 40rem) {
+    body { padding-bottom: 4.5rem; }
+    .kopf .knopf { display: none; }
+    .marke .marke-zusatz { display: none; }
+    .gruppe.waerme ul, .gruppe.wasser ul { grid-template-columns: 1fr; }
+    .projekte, .stimmen, .felder, .fuss-raster { grid-template-columns: 1fr; }
+    .projekte .platzhalter:first-child { aspect-ratio: 4 / 3; }
+    .hero-knoepfe, .hero .belege { display: none; }
+    .hero .einleitung { font-size: 1.05rem; margin-top: 1rem; }
+    .buehne { margin-top: 1.25rem; }
+    .regler { margin-bottom: 0.75rem; }
+    .regler p span { display: inline; margin-right: 0.75rem; }
+    .belege { gap: 0.4rem 1.25rem; }
+    .belege li { padding: 0; border-left: 0; font-size: 0.95rem; }
+    .schema text { font-size: 19px; }
+    .leiste {
+      display: grid; grid-template-columns: 1fr 1fr; gap: 0.5rem;
+      position: fixed; left: 0; right: 0; bottom: 0; z-index: 30;
+      padding: 0.6rem; background: var(--weiss); border-top: 1px solid var(--stahl);
+    }
+    .leiste .knopf { padding: 0.8rem 0.5rem; font-size: 1rem; }
+  }
+  /* Bewegung beim Scrollen: greift nur mit Skript und wenn Bewegung nicht reduziert ist */
+  .fortschritt { position: absolute; left: 0; right: 0; bottom: -2px; height: 3px; pointer-events: none; }
+  .fortschritt i { display: block; height: 100%; background: #CF142B; clip-path: inset(0 100% 0 0); }
+  .animiert .zeig { opacity: 0; transform: translateY(1.1rem); transition: opacity 0.6s ease, transform 0.6s ease; transition-delay: var(--verz, 0s); }
+  .animiert .zeig.da { opacity: 1; transform: none; }
+  .animiert .gruppe { border-top-color: transparent; position: relative; }
+  .animiert .gruppe::before { content: ""; position: absolute; left: 0; right: 0; top: -5px; height: 5px; background: var(--stahl-dunkel); transform: scaleX(0); transform-origin: left; transition: transform 1s ease 0.2s; }
+  .animiert .gruppe.waerme::before { background: var(--vorlauf); }
+  .animiert .gruppe.wasser::before { background: var(--tinte); }
+  .animiert .gruppe.da::before { transform: scaleX(1); }
+  .animiert .gruppe li .zeichen * { stroke-dasharray: 1; stroke-dashoffset: 1; transition: stroke-dashoffset 1.1s ease; transition-delay: calc(var(--verz, 0s) + 0.2s); }
+  .animiert .gruppe li.da .zeichen * { stroke-dashoffset: 0; }
+  .animiert .schritte li::after { transform: scaleX(0); transform-origin: left; transition: transform 0.45s ease; transition-delay: calc(var(--verz, 0s) + 0.3s); }
+  .animiert .schritte li.da::after { transform: scaleX(1); }
+  .animiert .notdienst .nummer svg { transform-origin: 50% 50%; }
+  .animiert .notdienst .nummer.da svg { animation: klingeln 0.9s ease 0.6s 1; }
+  .ergebnis.erst .balken i { transition-duration: 0.9s; }
+  @keyframes klingeln {
+    0%, 100% { transform: rotate(0); }
+    15% { transform: rotate(-16deg); }
+    30% { transform: rotate(14deg); }
+    45% { transform: rotate(-10deg); }
+    60% { transform: rotate(8deg); }
+    75% { transform: rotate(-4deg); }
+  }
+  @media (max-width: 60rem) {
+    .animiert .schritte li::after { transform: scaleY(0); transform-origin: top; }
+    .animiert .schritte li.da::after { transform: scaleY(1); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    .schema .rohr { animation: none; stroke-dashoffset: 0; }
+    .schema .fluss, .schema .luefter, .schema .flocke { animation: none; }
+    .balken i { transition: none; }
+  }
+</style>
+</head>
+<body>
+
+<a class="sprung" href="#start">Zum Inhalt springen</a>
+<div class="entwurf">Entwurf zur Abstimmung für die DTec GmbH. Noch nicht online.</div>
+
+<header class="kopf" id="kopf">
+  <div class="innen">
+    <a class="marke" href="#start" aria-label="DTec, zur Startseite"><span class="logo"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2084 436" role="img" aria-label="DTec"><path fill="#cf142b" d="M401.625,321.104C401.625,353.525 390.354,380.6 367.812,402.213C345.271,423.708 317.733,434.513 285.2,434.513L8.421,434.513L8.421,208.629L92.083,208.629L92.083,350.854L285.779,350.854C307.275,350.854 317.967,340.863 317.967,320.992L317.967,189.692C317.967,169.821 307.275,159.829 285.779,159.829L8.421,159.829L8.421,76.167L285.2,76.167C317.733,76.167 345.271,86.975 367.812,108.471C390.354,130.083 401.625,157.154 401.625,189.575L401.625,321.104Z"/><path fill="#434242" d="M843.629,159.829L681.887,159.829L681.887,434.513L598.229,434.513L598.229,159.829L436.483,159.829L436.483,76.167L843.629,76.167L843.629,159.829Z"/><path fill="#434242" d="M1256.35,159.829L957.271,159.829L957.271,213.508L1236.84,213.508L1236.84,297.171L957.271,297.171L957.271,350.854L1255.66,350.854L1255.66,434.513L873.608,434.513L873.608,76.167L1256.35,76.167L1256.35,159.829Z"/><path fill="#434242" d="M2075.28,434.513L1408.34,434.513C1375.81,434.513 1348.12,423.738 1325.38,402.213C1302.58,380.633 1291.21,353.525 1291.21,321.104L1291.21,189.575C1291.21,157.154 1302.58,130.05 1325.38,108.471C1348.12,86.942 1375.8,76.167 1408.34,76.167L1739.33,76.167L1739.33,159.829L1408.34,159.829C1386.03,159.829 1374.88,169.821 1374.88,189.692L1374.88,320.992C1374.88,340.858 1386.03,350.854 1408.34,350.854L2075.28,350.854L2075.28,434.513Z"/><path fill="#cf142b" d="M1917.2 310.1L1920.8 320.2L1925.2 329.6L1930.6 338.5L1936.5 346.0L1917.8 335.1L1902.5 324.3L1889.9 313.2L1879.2 301.3L1871.3 289.3L1865.4 276.2L1862.0 262.6L1860.9 248.3L1861.5 236.3L1863.4 224.1L1866.7 210.9L1871.5 196.4L1877.6 181.2L1884.7 165.6L1908.9 117.8L1913.0 107.8L1916.2 98.3L1918.9 86.2L1920.0 74.7L1919.3 63.5L1916.7 53.1L1914.3 47.6L1911.3 42.4L1903.7 33.2L1893.1 24.7L1879.7 17.6L1864.6 12.2L1845.9 7.9L1827.3 5.6L1806.4 5.0L1820.2 3.0L1833.4 1.9L1846.2 1.6L1858.1 2.0L1870.1 3.2L1881.1 5.2L1891.5 7.9L1901.7 11.5L1911.2 15.8L1919.8 20.8L1927.9 26.6L1935.1 33.0L1941.5 40.2L1946.8 47.6L1951.5 56.0L1955.3 64.8L1959.2 78.3L1961.2 92.5L1961.4 107.7L1959.7 124.0L1955.9 142.0L1949.9 160.6L1942.2 179.5L1921.7 223.8L1917.0 236.5L1913.9 247.7L1911.6 262.7L1911.3 277.5L1913.1 293.0L1917.1 309.7Z"/><path fill="#cf142b" d="M1804.3 156.8L1816.2 145.0L1827.3 133.0L1836.5 121.9L1844.4 110.8L1850.6 100.5L1854.8 91.5L1857.6 82.7L1858.7 74.4L1858.2 66.9L1856.1 60.0L1852.3 53.9L1846.6 48.3L1839.3 43.5L1830.5 39.6L1820.1 36.7L1809.7 35.1L1824.5 34.7L1837.3 35.6L1849.0 38.0L1858.8 41.5L1865.4 45.2L1870.7 49.5L1875.1 54.7L1878.4 60.6L1880.5 67.1L1881.6 74.6L1881.5 82.6L1880.3 91.3L1878.1 100.2L1875.0 109.3L1865.5 130.4L1852.7 152.6L1834.0 180.5L1828.7 190.8L1825.8 198.7L1823.8 206.8L1822.6 215.6L1822.5 225.2L1823.8 236.3L1826.4 247.2L1830.3 258.1L1836.5 271.1L1843.7 283.1L1852.8 295.7L1862.5 306.9L1872.1 316.5L1857.9 312.6L1843.4 306.9L1830.2 300.1L1818.0 291.9L1807.3 282.8L1797.6 272.2L1789.7 261.1L1783.4 249.1L1779.3 237.4L1777.0 224.8L1776.7 212.4L1778.4 200.6L1781.9 189.1L1787.3 178.0L1794.8 167.1L1804.0 157.1Z"/><path fill="#cf142b" d="M1965.8 212.8L1980.2 198.4L1986.2 190.9L1991.5 183.4L1995.8 175.7L1999.0 168.4L2001.3 161.1L2002.7 153.7L2003.1 146.5L2002.7 138.9L2001.2 131.5L1998.7 124.3L1995.3 117.1L1991.0 110.3L1985.7 103.8L1980.3 98.6L1989.6 104.1L1998.7 111.9L2007.1 121.6L2014.3 132.6L2020.3 144.8L2025.2 158.7L2028.1 171.2L2029.5 184.7L2029.3 195.5L2027.9 206.6L2025.3 216.2L2021.4 225.9L2017.9 232.1L2013.5 238.4L1997.9 254.9L1989.7 265.2L1982.5 277.7L1979.4 286.4L1977.8 297.4L1978.1 303.0L1979.0 308.1L1980.7 313.4L1983.0 318.1L1986.1 322.8L1989.8 327.0L1980.3 324.1L1971.5 320.2L1963.7 315.4L1956.6 309.6L1950.6 303.1L1945.7 295.9L1941.9 287.9L1939.5 279.9L1938.4 271.2L1938.5 262.4L1939.9 253.7L1942.6 244.9L1946.7 236.2L1951.8 228.1L1958.1 220.3L1965.5 213.0Z"/></svg></span><span class="marke-zusatz">Meisterbetrieb in Osnabrück</span></a>
+    <nav class="menue" id="menue" aria-label="Hauptmenü">
+      <a href="#leistungen">Leistungen</a>
+      <a href="#sparrechner">Sparrechner</a>
+      <a href="#bad">Bad</a>
+      <a href="#ablauf">Ablauf</a>
+      <a href="#ueber-uns">Über uns</a>
+      <a href="#kontakt">Kontakt</a>
+    </nav>
+    <a class="knopf knopf-rot knopf-klein" href="tel:+4915205391208">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>
+      0152 05 39 12 08
+    </a>
+    <button class="menue-knopf" id="menue-knopf" type="button" aria-expanded="false" aria-controls="menue">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      Menü
+    </button>
+  </div>
+  <div class="fortschritt" aria-hidden="true"><i id="fortschritt"></i></div>
+</header>
+
+<main id="start">
+
+  <section class="hero" id="buehne">
+    <div class="innen">
+      <div class="hero-text">
+        <h1><span class="zeile" id="titel-1">Kalt war</span> <span class="zeile">gestern.</span> <span class="h1-zusatz" id="titel-zusatz">Heizung, Bad und Lüftung in Osnabrück</span></h1>
+        <p class="einleitung">DTec plant, baut und wartet Ihre Haustechnik. Ihr Meisterbetrieb für Privathaushalte und Gewerbe.</p>
+        <div class="hero-knoepfe">
+          <a class="knopf knopf-rot" href="tel:+4915205391208">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>
+            0152 05 39 12 08 anrufen
+          </a>
+          <a class="knopf knopf-hell" href="#kontakt">Anfrage senden</a>
+        </div>
+        <ul class="belege">
+          <li>Meisterbetrieb</li>
+          <li>Vaillant-Fachpartner</li>
+          <li>Notdienst</li>
+        </ul>
+      </div>
+
+      <div class="buehne">
+        <div class="saison" role="group" aria-label="Jahreszeit der Szene">
+          <button type="button" data-saison="winter" aria-pressed="true">Winter</button>
+          <button type="button" data-saison="sommer" aria-pressed="false">Sommer</button>
+        </div>
+        <div class="regler">
+          <label for="thermo">Drinnen</label>
+          <div class="regler-wert"><output id="temp" for="thermo">21</output><small>°C</small></div>
+          <input type="range" id="thermo" min="12" max="24" step="1" value="21" aria-label="Temperatur im Haus einstellen">
+          <p><span id="aussen">Draußen −2 °C</span> <span>Regler ziehen</span></p>
+        </div>
+
+        <svg class="schema" viewBox="25 40 510 430" aria-label="Ein Haus im Schnee, innen warm: Wärmepumpe, Speicher, Fußbodenheizung, Heizkörper, Bad, Solarthermie und Lüftung.">
+          <defs>
+            <radialGradient id="glut" cx="50%" cy="50%" r="50%">
+              <stop offset="0" stop-color="#E5283E" stop-opacity="0.55"/>
+              <stop offset="1" stop-color="#E5283E" stop-opacity="0"/>
+            </radialGradient>
+          </defs>
+          <ellipse class="halo nur-winter" cx="335" cy="290" rx="340" ry="260" fill="url(#glut)"/>
+          <g id="schnee" class="nur-winter" aria-hidden="true"></g>
+          <rect class="boden" x="-3000" y="420" width="6600" height="70"/>
+
+          <!-- Haus -->
+          <polygon class="raum" points="170,187.6 335,85 500,187.6 500,420 170,420"/>
+          <path class="innen-linie" d="M170 200 H500 M170 310 H500 M340 200 V310 M300 310 V420"/>
+          <path class="aussen" d="M150 200 L335 85 L520 200"/>
+          <path class="aussen" d="M170 188 V420 M500 188 V420"/>
+
+          <!-- Lüftung -->
+          <path class="luft" d="M430 148 V212 H200"/>
+          <rect class="kasten" x="423" y="116" width="14" height="30"/>
+          <path class="aussen" d="M418 116 H442"/>
+          <path class="abluft" d="M424 106 q-4 -8 0 -16 M436 106 q4 -8 0 -16"/>
+
+          <!-- Solarkollektor -->
+          <polygon class="kasten" points="205,163.8 280,117.2 276.3,111.3 201.3,157.9"/>
+
+          <!-- Wärmepumpe -->
+          <rect class="kasten" x="40" y="352" width="80" height="68" rx="3"/>
+          <circle class="aussen" cx="80" cy="386" r="22"/>
+          <path class="aussen luefter" d="M80 364 V408 M58 386 H102"/>
+
+          <!-- Speicher, Heizkörper, Bad -->
+          <rect class="geraet" x="215" y="335" width="40" height="75" rx="14"/>
+          <rect class="geraet" x="400" y="255" width="60" height="40" rx="3"/>
+          <path class="innen-linie" d="M410 255 V295 M420 255 V295 M430 255 V295 M440 255 V295 M450 255 V295"/>
+          <path class="geraet" d="M250 280 H330 V292 a10 10 0 0 1 -10 10 H260 a10 10 0 0 1 -10 -10 Z"/>
+          <path class="innen-linie" d="M340 224 H316 V232 M307 232 H325"/>
+          <path class="tropfen" d="M310 240 v6 M316 244 v6 M322 240 v6 M313 254 v6 M319 258 v6"/>
+
+          <!-- Vorlauf rot, Rücklauf blau -->
+          <path class="rohr rot heiz" pathLength="1" d="M120 372 H215"/>
+          <path class="rohr rot heiz" pathLength="1" d="M255 350 H275 V380 H480 V388 H315"/>
+          <path class="rohr rot heiz" pathLength="1" d="M230 335 V320 H388 V262 H400"/>
+          <path class="rohr rot solar" pathLength="1" d="M240 141 V190 H182 V345 H215"/>
+          <path class="rohr blau heiz" pathLength="1" d="M215 398 H120"/>
+          <path class="rohr blau heiz" pathLength="1" d="M315 388 V396 H480 V404 H255"/>
+          <path class="rohr blau heiz" pathLength="1" d="M460 288 H472 V326 H242 V335"/>
+          <path class="fluss heiz" d="M120 372 H215"/>
+          <path class="fluss heiz" d="M255 350 H275 V380 H480 V388 H315"/>
+          <path class="fluss heiz" d="M230 335 V320 H388 V262 H400"/>
+          <path class="fluss solar" d="M240 141 V190 H182 V345 H215"/>
+          <path class="fluss heiz" d="M215 398 H120"/>
+          <path class="fluss heiz" d="M315 388 V396 H480 V404 H255"/>
+          <path class="fluss heiz" d="M460 288 H472 V326 H242 V335"/>
+
+          <!-- Nur im Sommer: Sonne und Klimagerät -->
+          <g class="nur-sommer">
+            <circle cx="520" cy="68" r="18" fill="#CF142B"/>
+            <path d="M520 42 V35 M520 94 V101 M494 68 H487 M546 68 H553 M501.6 49.6 L496.6 44.6 M538.4 86.4 L543.4 91.4 M501.6 86.4 L496.6 91.4 M538.4 49.6 L543.4 44.6" fill="none" stroke="#CF142B" stroke-width="3" stroke-linecap="round"/>
+            <rect class="geraet" x="350" y="218" width="52" height="14" rx="4"/>
+            <path class="innen-linie" d="M356 227 H396"/>
+            <path class="kuehl" d="M362 238 q-3 6 0 12 M376 238 v12 M390 238 q3 6 0 12"/>
+            <a href="#l-lueftung"><text class="t-innen" x="410" y="230">Klima</text></a>
+          </g>
+
+          <!-- Beschriftung, führt zu den Leistungen -->
+          <a href="#l-waermepumpe"><text class="t-boden" x="80" y="445" text-anchor="middle">Wärmepumpe</text></a>
+          <a href="#l-heizung"><text class="t-boden" x="235" y="445" text-anchor="middle">Speicher</text></a>
+          <a href="#l-fussboden"><text class="t-boden" x="400" y="445" text-anchor="middle">Fußbodenheizung</text></a>
+          <a href="#l-bad"><text class="t-innen" x="212" y="296" text-anchor="middle">Bad</text></a>
+          <a href="#l-heizung" class="nur-winter"><text class="t-innen" x="430" y="246" text-anchor="middle">Heizkörper</text></a>
+          <a href="#l-solar"><text class="t-himmel" x="188" y="128" text-anchor="end">Solarthermie</text></a>
+          <a href="#l-lueftung"><text class="t-himmel" x="450" y="124">Lüftung</text></a>
+        </svg>
+      </div>
+    </div>
+  </section>
+
+  <section class="notdienst" aria-labelledby="notdienst-titel">
+    <div class="innen">
+      <div>
+        <h2 id="notdienst-titel">Heizung aus oder Rohr verstopft?</h2>
+        <p>Rufen Sie unseren Notdienst an. Wir sagen Ihnen gleich am Telefon, wie es weitergeht.</p>
+      </div>
+      <a class="nummer" href="tel:+4915205391208">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 4h4l2 5-2.5 1.5a11 11 0 0 0 5 5L15 13l5 2v4a2 2 0 0 1-2 2A16 16 0 0 1 3 6a2 2 0 0 1 2-2z"/></svg>
+        0152 05 39 12 08
+      </a>
+    </div>
+  </section>
+
+  <section class="abschnitt" id="leistungen">
+    <div class="innen">
+      <h2>Was wir für Sie übernehmen</h2>
+      <p class="einleitung">Alles, was im Haus mit Wärme, Wasser und Luft zu tun hat. Sie haben einen Ansprechpartner, von der ersten Beratung bis zur Wartung.</p>
+
+      <div class="gruppen">
+        <div class="gruppe waerme">
+          <h3>Wärme</h3>
+          <ul>
+            <li id="l-heizung"><svg class="zeichen" viewBox="0 0 48 48" aria-hidden="true"><rect x="8" y="15" width="32" height="20" rx="2"/><path d="M16 15v20M24 15v20M32 15v20M12 35v5M36 35v5"/><path class="rot" d="M18 10q2-3 0-6M24 10q2-3 0-6M30 10q2-3 0-6"/></svg><div><strong>Heizung</strong><span>Neue Anlage, Austausch oder Wartung. Für Gas, Öl, Strom und Wärmepumpe.</span></div></li>
+            <li id="l-waermepumpe"><svg class="zeichen" viewBox="0 0 48 48" aria-hidden="true"><rect x="5" y="11" width="38" height="26" rx="2"/><circle cx="19" cy="24" r="8"/><path d="M19 16v16M11 24h16M10 37v4M38 37v4"/><path class="blau" d="M33 18h5M33 24h5M33 30h5"/></svg><div><strong>Wärmepumpen</strong><span>Planung und Einbau, abgestimmt auf Ihr Gebäude.</span></div></li>
+            <li id="l-solar"><svg class="zeichen" viewBox="0 0 48 48" aria-hidden="true"><path d="M6 41 14 23h26l-8 18zM23 23l-8 18M32 23l-8 18M10 32h26"/><circle class="rot" cx="37" cy="10" r="4"/><path class="rot" d="M37 2v2M29 10h2M31.3 4.3l1.5 1.5M43 10h2M42.7 4.3l-1.5 1.5"/></svg><div><strong>Solarthermie</strong><span>Warmes Wasser und Unterstützung für die Heizung vom eigenen Dach.</span></div></li>
+            <li id="l-fussboden"><svg class="zeichen" viewBox="0 0 48 48" aria-hidden="true"><path class="rot" d="M6 10h36v8H6"/><path class="blau" d="M6 18v8h36v8H6"/><path d="M4 42h40"/></svg><div><strong>Fußbodenheizung nachrüsten</strong><span>Wir fräsen die Kanäle für die Heizrohre direkt in den vorhandenen Estrich.</span></div></li>
+            <li id="l-heizlast"><svg class="zeichen" viewBox="0 0 48 48" aria-hidden="true"><path d="M7 24 24 9l17 15M11 21v19h26V21"/><path class="rot" d="M17 34a7 7 0 0 1 14 0"/><path d="M24 34l4-6"/></svg><div><strong>Heizlastberechnung</strong><span>Wir berechnen, wie viel Wärme Ihr Gebäude braucht. Das ist die Grundlage für eine passend ausgelegte Heizung.</span></div></li>
+          </ul>
+        </div>
+        <div class="gruppe wasser">
+          <h3>Wasser</h3>
+          <ul>
+            <li id="l-bad"><svg class="zeichen" viewBox="0 0 48 48" aria-hidden="true"><path d="M5 25h38v3a8 8 0 0 1-8 8H13a8 8 0 0 1-8-8zM13 36v4M35 36v4M11 25V13a4 4 0 0 1 8 0"/><path class="blau" d="M19 18v2M23 18v2M21 22v1"/></svg><div><strong>Bad und Sanitär</strong><span>Vom neuen Waschtisch bis zum komplett neuen Bad.</span></div></li>
+            <li id="l-rohr"><svg class="zeichen" viewBox="0 0 48 48" aria-hidden="true"><path d="M5 12h22a9 9 0 0 1 9 9v21M5 22h20a1 1 0 0 1 1 1v19"/><path class="blau" d="M8 17q2.5-3 5 0t5 0t5 0"/></svg><div><strong>Rohrreinigung</strong><span>Wir machen verstopfte Leitungen wieder frei, auch als Notfallhilfe.</span></div></li>
+          </ul>
+        </div>
+        <div class="gruppe luft">
+          <h3>Luft</h3>
+          <ul>
+            <li id="l-lueftung"><svg class="zeichen" viewBox="0 0 48 48" aria-hidden="true"><rect x="7" y="9" width="34" height="13" rx="4"/><path d="M12 17h24"/><path class="blau" d="M15 28q-3 6 0 12M24 28v12M33 28q3 6 0 12"/></svg><div><strong>Lüftung und Klima</strong><span>Lüftungsanlagen und Klimageräte für Wohnhaus und Betrieb.</span></div></li>
+          </ul>
+        </div>
+      </div>
+
+      <p class="partner"><strong>Vaillant-Fachpartner.</strong> Wir bauen Geräte von Vaillant ein: Wärmepumpen, Gas-, Öl- und Elektroheizungen, Speicher, Regelungen, Lüftung und Solartechnik.</p>
+    </div>
+  </section>
+
+  <section class="abschnitt rechner" id="sparrechner">
+    <div class="innen">
+      <h2>Was spart eine Wärmepumpe bei Ihnen?</h2>
+      <p class="einleitung">Stellen Sie ein, was Sie heute fürs Heizen zahlen. Der Rechner schätzt, was eine Wärmepumpe im Betrieb kosten würde.</p>
+
+      <div class="rechner-raster">
+        <form class="eingabe" id="rechner">
+          <fieldset>
+            <legend>Sie heizen heute mit</legend>
+            <div class="wahl">
+              <label><input type="radio" name="brennstoff" value="gas" checked><span>Gas</span></label>
+              <label><input type="radio" name="brennstoff" value="oel"><span>Öl</span></label>
+            </div>
+          </fieldset>
+          <div class="schieber-feld">
+            <div class="schieber-kopf">
+              <label for="kosten">Ihre Heizkosten pro Jahr</label>
+              <output id="kosten-wert" for="kosten">2.400&nbsp;€</output>
+            </div>
+            <input class="schieber" type="range" id="kosten" name="kosten" min="1000" max="6000" step="100" value="2400">
+            <div class="schieber-skala" aria-hidden="true"><span>1.000 €</span><span>6.000 €</span></div>
+          </div>
+          <fieldset>
+            <legend>Ihr Haus ist</legend>
+            <div class="wahl">
+              <label><input type="radio" name="haus" value="2.7"><span>wenig gedämmt</span></label>
+              <label><input type="radio" name="haus" value="3.3" checked><span>teilweise saniert</span></label>
+              <label><input type="radio" name="haus" value="3.8"><span>gut gedämmt</span></label>
+            </div>
+          </fieldset>
+        </form>
+
+        <div class="ergebnis">
+          <p class="ergebnis-text">Geschätzte Ersparnis</p>
+          <p class="ergebnis-zahl" id="ersparnis" role="status">1.040&nbsp;€</p>
+          <p class="ergebnis-text">Heizkosten pro Jahr, ohne Anschaffung und Förderung gerechnet.</p>
+          <div class="balken">
+            <div class="alt">
+              <div class="balken-kopf"><span id="alt-name">Heute mit Gas</span><b id="alt-wert">2.400&nbsp;€</b></div>
+              <i id="alt-balken" style="width: 40%"></i>
+            </div>
+            <div class="neu">
+              <div class="balken-kopf"><span>Mit Wärmepumpe</span><b id="neu-wert">1.360&nbsp;€</b></div>
+              <i id="neu-balken" style="width: 22.7%"></i>
+            </div>
+          </div>
+          <a class="knopf knopf-rot" href="#kontakt" data-thema="Heizung oder Wärmepumpe">Genau berechnen lassen</a>
+        </div>
+      </div>
+
+      <p class="rechner-hinweis">Unverbindliche Schätzung der laufenden Kosten, Stand <span id="preis-stand">November 2026</span>. Gerechnet mit <span id="preis-gas">12</span> ct je kWh Gas, <span id="preis-oel">16</span> ct je kWh Heizöl, <span id="preis-strom">25</span> ct je kWh Wärmepumpenstrom, 90 % Wirkungsgrad der alten Heizung und einer Jahresarbeitszahl von 2,7, 3,3 oder 3,8 je nach Haus. Anschaffung, Förderung, Grundpreise und Wartung sind nicht eingerechnet. Wie viel es bei Ihnen wirklich ist, zeigt eine Heizlastberechnung.</p>
+    </div>
+  </section>
+
+  <section class="abschnitt weiss" id="bad">
+    <div class="innen bad-raster">
+      <div>
+        <h2>Ihr neues Bad, aus einer Hand</h2>
+        <p class="einleitung">Vom neuen Waschtisch bis zur kompletten Sanierung: Wir kümmern uns um Wasser, Wärme und Lüftung in Ihrem Bad.</p>
+        <ul class="haken">
+          <li>Komplettbad oder einzelne Arbeiten</li>
+          <li>Dusche, Wanne, WC und Waschtisch</li>
+          <li>Heizkörper oder Fußbodenheizung im Bad</li>
+        </ul>
+        <a class="knopf knopf-rot" href="#kontakt" data-thema="Bad und Sanitär">Bad anfragen</a>
+      </div>
+      <div class="vergleich" id="vergleich">
+        <div class="platzhalter nachher"><b>Platzhalter für ein Foto</b><span>Dasselbe Bad nach der Sanierung</span></div>
+        <div class="platzhalter vorher"><b>Platzhalter für ein Foto</b><span>Ein Bad vor der Sanierung</span></div>
+        <span class="schild links">Vorher</span>
+        <span class="schild rechts">Nachher</span>
+        <div class="griff" aria-hidden="true"></div>
+        <input type="range" id="vergleich-regler" min="0" max="100" value="50" aria-label="Vorher und nachher vergleichen">
+      </div>
+    </div>
+  </section>
+
+  <section class="abschnitt" id="ablauf">
+    <div class="innen">
+      <h2>So läuft ein Auftrag ab</h2>
+      <ol class="schritte">
+        <li>
+          <h3>Sie melden sich</h3>
+          <p>Per Telefon oder über das Formular. Beschreiben Sie kurz, worum es geht.</p>
+        </li>
+        <li>
+          <h3>Wir kommen vorbei</h3>
+          <p>Wir sehen uns die Situation bei Ihnen vor Ort an und beraten Sie.</p>
+        </li>
+        <li>
+          <h3>Sie bekommen ein Angebot</h3>
+          <p>Schriftlich und nachvollziehbar, damit Sie in Ruhe entscheiden können.</p>
+        </li>
+        <li>
+          <h3>Wir setzen es um</h3>
+          <p>Zum vereinbarten Termin. Danach bleiben wir Ihr Ansprechpartner für die Wartung.</p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <section class="abschnitt ueber weiss" id="ueber-uns">
+    <div class="innen">
+      <div>
+        <h2>Ein junger Meisterbetrieb aus Osnabrück</h2>
+        <div class="fliess">
+          <p>DTec ist ein junges Team für Sanitär, Heizung und Klima. Wir arbeiten mit aktueller Technik und legen Wert auf saubere Installation und zuverlässige Wartung.</p>
+          <p>Wir sind für private Hausbesitzer genauso da wie für Gewerbekunden, in Osnabrück und im Umland.</p>
+        </div>
+        <dl class="fakten">
+          <dt>Geschäftsführer</dt><dd>Dzenis Corovic</dd>
+          <dt>Handwerksrolle</dt><dd>Eingetragen seit Dezember 2023</dd>
+          <dt>Kammer</dt><dd>Handwerkskammer Osnabrück-Emsland-Grafschaft Bentheim</dd>
+          <dt>Sitz</dt><dd>Rawiestraße 8, 49084 Osnabrück</dd>
+        </dl>
+      </div>
+      <div class="platzhalter"><b>Platzhalter für ein Foto</b>Team oder Geschäftsführer vor dem Firmenwagen</div>
+    </div>
+  </section>
+
+  <section class="abschnitt" id="projekte">
+    <div class="innen">
+      <h2>Aus unseren Projekten</h2>
+      <p class="einleitung">Fertige Arbeiten sagen mehr als jede Beschreibung. Ein Blick in Bäder und Heizungsräume, die wir gebaut haben.</p>
+      <div class="projekte">
+        <div class="platzhalter"><b>Platzhalter für ein Foto</b>Fertiges Bad, mit Ort und Jahr</div>
+        <div class="platzhalter"><b>Platzhalter für ein Foto</b>Eingebaute Wärmepumpe</div>
+        <div class="platzhalter"><b>Platzhalter für ein Foto</b>Gefräste Fußbodenheizung</div>
+      </div>
+      <div class="stimmen">
+        <div class="platzhalter"><b>Platzhalter für eine Kundenstimme</b>Zwei bis drei Sätze eines echten Kunden, mit Name und Ort. Nur mit dessen Zustimmung.</div>
+        <div class="platzhalter"><b>Platzhalter für eine Kundenstimme</b>Alternativ die Google-Bewertungen des Betriebs einbinden.</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="abschnitt weiss" id="fragen">
+    <div class="innen faq-raster">
+      <div>
+        <h2>Häufige Fragen</h2>
+        <p class="einleitung">Kurze Antworten auf das, was Kunden uns oft fragen. Ihre Frage ist nicht dabei? Dann rufen Sie an oder schreiben Sie uns.</p>
+        <a class="knopf knopf-linie" href="#kontakt">Frage stellen</a>
+      </div>
+      <div class="faq-liste">
+          <details name="fragen">
+            <summary>In welchem Gebiet ist DTec unterwegs?</summary>
+            <p>In Osnabrück und Umgebung. Wenn Sie unsicher sind, ob wir zu Ihnen kommen, rufen Sie kurz an.</p>
+          </details>
+          <details name="fragen">
+            <summary>Arbeiten Sie auch für Betriebe?</summary>
+            <p>Ja. Wir arbeiten für Privathaushalte genauso wie für Gewerbekunden.</p>
+          </details>
+          <details name="fragen">
+            <summary>Was mache ich, wenn die Heizung ausfällt oder ein Rohr verstopft ist?</summary>
+            <p>Rufen Sie unseren Notdienst an: <a href="tel:+4915205391208">0152 05 39 12 08</a>. Wir klären am Telefon, wie es weitergeht.</p>
+          </details>
+          <details name="fragen">
+            <summary>Funktioniert eine Wärmepumpe auch im Altbau?</summary>
+            <p>Oft ja. Entscheidend ist, wie viel Wärme Ihr Haus braucht und mit welcher Temperatur die Heizkörper auskommen. Genau das klären wir mit einer Heizlastberechnung.</p>
+          </details>
+          <details name="fragen">
+            <summary>Kann ich eine Fußbodenheizung nachträglich einbauen lassen?</summary>
+            <p>Ja. Wir fräsen die Kanäle für die Heizrohre direkt in den vorhandenen Estrich. Ob Ihr Boden dafür geeignet ist, sehen wir uns vor Ort an.</p>
+          </details>
+          <details name="fragen">
+            <summary>Welche Geräte bauen Sie ein?</summary>
+            <p>Wir sind Vaillant-Fachpartner und bauen Geräte von Vaillant ein: Wärmepumpen, Gas-, Öl- und Elektroheizungen, Speicher, Regelungen, Lüftung und Solartechnik.</p>
+          </details>
+        <div class="platzhalter"><b>Platzhalter für weitere Fragen</b>DTec ergänzt hier Fragen, die Kunden besonders oft stellen.</div>
+      </div>
+    </div>
+  </section>
+
+  <section class="abschnitt kontakt" id="kontakt">
+    <div class="innen">
+      <div>
+        <h2>Sagen Sie uns, worum es geht</h2>
+        <p class="einleitung">Rufen Sie an oder schreiben Sie uns. Wir melden uns bei Ihnen und vereinbaren einen Termin.</p>
+        <ul class="wege">
+          <li><small>Telefon und Notdienst</small><a href="tel:+4915205391208">0152 05 39 12 08</a></li>
+          <li><small>E-Mail</small><a href="mailto:info@dtec-os.de">info@dtec-os.de</a></li>
+          <li><small>Adresse</small><address>DTec GmbH<br>Rawiestraße 8<br>49084 Osnabrück</address></li>
+        </ul>
+      </div>
+
+      <form class="formular" id="anfrage" novalidate>
+        <h3>Anfrage senden</h3>
+        <div class="felder">
+          <div class="feld">
+            <label for="name">Name <em>(freiwillig)</em></label>
+            <input id="name" name="name" type="text" autocomplete="name">
+          </div>
+          <div class="feld">
+            <label for="telefon">Telefon <em>(freiwillig)</em></label>
+            <input id="telefon" name="telefon" type="tel" autocomplete="tel">
+          </div>
+          <div class="feld breit">
+            <label for="email">E-Mail</label>
+            <input id="email" name="email" type="email" autocomplete="email" required>
+          </div>
+          <div class="feld breit">
+            <label for="thema">Worum geht es?</label>
+            <select id="thema" name="thema">
+              <option>Heizung oder Wärmepumpe</option>
+              <option>Bad und Sanitär</option>
+              <option>Lüftung und Klima</option>
+              <option>Fußbodenheizung nachrüsten</option>
+              <option>Rohrreinigung</option>
+              <option>Heizlastberechnung</option>
+              <option>Etwas anderes</option>
+            </select>
+          </div>
+          <div class="feld breit">
+            <label for="nachricht">Ihre Nachricht</label>
+            <textarea id="nachricht" name="nachricht" required></textarea>
+          </div>
+          <label class="einwilligung">
+            <input type="checkbox" name="einwilligung" required>
+            <span>Ich bin einverstanden, dass DTec meine Angaben nutzt, um meine Anfrage zu beantworten. Mehr dazu in der <a href="#datenschutz">Datenschutzerklärung</a>.</span>
+          </label>
+        </div>
+        <button class="knopf knopf-rot" type="submit">Anfrage senden</button>
+        <p class="meldung" id="meldung" role="status" hidden></p>
+      </form>
+    </div>
+  </section>
+
+</main>
+
+<article class="recht" id="impressum">
+  <div class="innen">
+    <a class="zurueck" href="#start">Zurück zur Startseite</a>
+    <h1>Impressum</h1>
+
+    <h2>Angaben gemäß § 5 DDG</h2>
+    <address>DTec GmbH<br>Rawiestraße 8<br>49084 Osnabrück</address>
+
+    <h2>Vertreten durch</h2>
+    <p>Geschäftsführer Dzenis Corovic</p>
+
+    <h2>Kontakt</h2>
+    <p>Telefon: <a href="tel:+4915205391208">0152 05 39 12 08</a><br>E-Mail: <a href="mailto:info@dtec-os.de">info@dtec-os.de</a></p>
+
+    <h2>Registereintrag</h2>
+    <p>Handelsregister beim Amtsgericht Osnabrück, HRB 219689</p>
+
+    <h2>Umsatzsteuer-ID</h2>
+    <p>Umsatzsteuer-Identifikationsnummer gemäß § 27a Umsatzsteuergesetz: DE 364518585</p>
+
+    <h2>Handwerksrolle und Kammer</h2>
+    <p>Eingetragen in die Handwerksrolle am 12.12.2023 gemäß § 7 Abs. 4 HwO, Betriebsnummer 49040.</p>
+    <p>Zuständige Kammer: Handwerkskammer Osnabrück-Emsland-Grafschaft Bentheim, Bramscher Str. 134-136, 49088 Osnabrück</p>
+
+    <h2>Berufsbezeichnung und berufsrechtliche Regelungen</h2>
+    <div class="platzhalter"><b>Platzhalter für die Berufsbezeichnung</b>Gesetzliche Berufsbezeichnung des Betriebsleiters, zum Beispiel Installateur- und Heizungsbauermeister.</div>
+    <p>Verliehen in der Bundesrepublik Deutschland. Es gilt die Handwerksordnung (HwO), einsehbar unter www.gesetze-im-internet.de/hwo.</p>
+
+    <h2>Berufshaftpflichtversicherung</h2>
+    <div class="platzhalter"><b>Platzhalter für die Versicherung</b>Name und Anschrift des Versicherers und räumlicher Geltungsbereich, falls eine Berufs- oder Betriebshaftpflicht besteht.</div>
+
+    <h2>Verantwortlich für den Inhalt</h2>
+    <p>Verantwortlich gemäß § 18 Abs. 2 MStV: Dzenis Corovic, Anschrift wie oben.</p>
+
+    <h2>Verbraucherstreitbeilegung</h2>
+    <p>Wir sind nicht bereit und nicht verpflichtet, an Streitbeilegungsverfahren vor einer Verbraucherschlichtungsstelle teilzunehmen.</p>
+
+    <h2>Haftung für Inhalte und Links</h2>
+    <p>Die Inhalte dieser Seiten erstellen wir mit Sorgfalt. Für eigene Inhalte sind wir nach den allgemeinen Gesetzen verantwortlich. Für Inhalte fremder Seiten, auf die wir verlinken, ist der jeweilige Anbieter verantwortlich. Erfahren wir von einem Rechtsverstoß, entfernen wir den betreffenden Inhalt oder Link umgehend.</p>
+
+    <h2>Urheberrecht</h2>
+    <p>Texte, Zeichnungen und Gestaltung dieser Website sind urheberrechtlich geschützt. Wer sie über den privaten Gebrauch hinaus verwenden möchte, braucht unsere schriftliche Zustimmung.</p>
+
+    <h2>Bildnachweise</h2>
+    <div class="platzhalter"><b>Platzhalter für Bildnachweise</b>Sobald Fotos eingesetzt sind, stehen hier Urheber und Quelle jedes Bildes.</div>
+  </div>
+</article>
+
+<article class="recht" id="datenschutz">
+  <div class="innen">
+    <a class="zurueck" href="#start">Zurück zur Startseite</a>
+    <h1>Datenschutz</h1>
+    <div class="platzhalter"><b>Vor dem Start zu erledigen</b>Hosting-Anbieter eintragen und diese Erklärung rechtlich prüfen lassen. Sie beschreibt den Stand dieses Entwurfs.</div>
+
+    <h2>Verantwortlicher</h2>
+    <address>DTec GmbH<br>Rawiestraße 8<br>49084 Osnabrück<br>Telefon: <a href="tel:+4915205391208">0152 05 39 12 08</a><br>E-Mail: <a href="mailto:info@dtec-os.de">info@dtec-os.de</a></address>
+
+    <h2>Das Wichtigste in Kürze</h2>
+    <p>Diese Website setzt keine Cookies, nutzt keine Analyse-Werkzeuge und bindet keine Inhalte fremder Anbieter ein. Schriften und Zeichnungen werden nicht von Dritten geladen.</p>
+
+    <h2>Aufruf der Website</h2>
+    <p>Wenn Sie diese Website aufrufen, speichert der Server automatisch technische Angaben in Protokolldateien: Browser und Sprache, Betriebssystem, die zuvor besuchte Seite, Datum und Uhrzeit, Fehlercodes und die IP-Adresse. Wir brauchen diese Daten, um die Website sicher und stabil zu betreiben. Rechtsgrundlage ist Art. 6 Abs. 1 lit. f DSGVO.</p>
+    <div class="platzhalter"><b>Platzhalter für den Hosting-Anbieter</b>Name und Anschrift des Anbieters sowie die Speicherdauer der Protokolldaten.</div>
+
+    <h2>Kontaktformular, E-Mail und Telefon</h2>
+    <p>Wenn Sie uns schreiben oder anrufen, verarbeiten wir Ihre Angaben, um Ihr Anliegen zu beantworten. Im Formular sind das Ihre Nachricht und Ihre E-Mail-Adresse sowie, wenn Sie sie angeben, Name, Telefonnummer und Thema.</p>
+    <p>Rechtsgrundlage ist Ihre Einwilligung nach Art. 6 Abs. 1 lit. a DSGVO. Sie können sie jederzeit per E-Mail an <a href="mailto:info@dtec-os.de">info@dtec-os.de</a> widerrufen. Wir löschen Ihre Angaben, sobald Ihr Anliegen erledigt ist und keine gesetzlichen Aufbewahrungspflichten entgegenstehen.</p>
+
+    <h2>Sparrechner und Regler</h2>
+    <p>Der Sparrechner, der Temperaturregler und der Vorher-Nachher-Vergleich laufen vollständig in Ihrem Browser. Ihre Eingaben werden weder an uns übertragen noch gespeichert.</p>
+
+    <h2>Bewerbungen</h2>
+    <p>Wenn Sie sich bei uns bewerben, verarbeiten wir Ihre Unterlagen für das Bewerbungsverfahren. Nach einer Absage löschen wir sie nach zwei Monaten, sofern keine anderen berechtigten Interessen entgegenstehen.</p>
+
+    <h2>Ihre Rechte</h2>
+    <p>Sie haben das Recht auf:</p>
+    <ul>
+      <li>Auskunft über Ihre bei uns gespeicherten Daten</li>
+      <li>Berichtigung unrichtiger Daten</li>
+      <li>Löschung oder Einschränkung der Verarbeitung</li>
+      <li>Datenübertragbarkeit</li>
+      <li>Widerruf einer erteilten Einwilligung</li>
+      <li>Widerspruch gegen die Verarbeitung</li>
+    </ul>
+    <p>Außerdem können Sie sich bei einer Aufsichtsbehörde beschweren. Für uns zuständig ist der Landesbeauftragte für den Datenschutz Niedersachsen, Prinzenstraße 5, 30159 Hannover.</p>
+
+    <h2>Sicherheit</h2>
+    <p>Diese Website überträgt Daten verschlüsselt über SSL/TLS. Einen lückenlosen Schutz vor dem Zugriff Dritter kann trotzdem niemand garantieren.</p>
+
+    <h2>Stand</h2>
+    <p>November 2026</p>
+  </div>
+</article>
+
+<footer class="fuss">
+  <div class="innen fuss-raster">
+    <div>
+      <strong class="fuss-marke">DTec</strong>
+      <p>Meisterbetrieb für Heizung, Sanitär und Klima in Osnabrück.</p>
+    </div>
+    <div>
+      <h3>Kontakt</h3>
+      <p><a href="tel:+4915205391208">0152 05 39 12 08</a><br><a href="mailto:info@dtec-os.de">info@dtec-os.de</a><br>Rawiestraße 8, 49084 Osnabrück</p>
+    </div>
+    <nav aria-label="Fußmenü">
+      <h3>Seite</h3>
+      <a href="#leistungen">Leistungen</a>
+      <a href="#sparrechner">Sparrechner</a>
+      <a href="#bad">Bad</a>
+      <a href="#fragen">Häufige Fragen</a>
+      <a href="#kontakt">Kontakt</a>
+    </nav>
+    <nav aria-label="Rechtliches">
+      <h3>Rechtliches</h3>
+      <a href="#impressum">Impressum</a>
+      <a href="#datenschutz">Datenschutz</a>
+    </nav>
+  </div>
+  <div class="innen"><p class="fuss-zeile">© 2026 DTec GmbH, Amtsgericht Osnabrück, HRB 219689</p></div>
+</footer>
+
+<div class="leiste">
+  <a class="knopf knopf-rot" href="tel:+4915205391208">Anrufen</a>
+  <a class="knopf knopf-linie" href="#kontakt">Anfrage senden</a>
+</div>
+
+<script>
+(function () {
+  'use strict';
+  var ruhig = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  function $(id) { return document.getElementById(id); }
+
+  /* ---------- Einstieg: Haus mit Temperaturregler, Winter und Sommer ---------- */
+  var hero = $('buehne'), regler = $('thermo'), anzeige = $('temp');
+  var modi = {
+    winter: { min: 12, max: 24, start: 12, ziel: 21, titel: 'Kalt war', zusatz: 'Heizung, Bad und Lüftung in Osnabrück',
+              aussen: 'Draußen −2 °C', behagen: function (t) { return (t - 12) / 9; } },
+    sommer: { min: 18, max: 32, start: 31, ziel: 22, titel: 'Heiß war', zusatz: 'Klima, Lüftung und Bad in Osnabrück',
+              aussen: 'Draußen 31 °C', behagen: function (t) { return (31 - t) / 9; } }
+  };
+  var modus = modi.winter, lauf = null;
+  var rohre = hero.querySelectorAll('.rohr');
+  var saisonKnoepfe = hero.querySelectorAll('.saison button');
+
+  function setze(t) {
+    var w = Math.max(0, Math.min(1, modus.behagen(t)));
+    hero.style.setProperty('--w', w.toFixed(3));
+    anzeige.textContent = Math.round(t);
+  }
+  function stoppe() { if (lauf) { cancelAnimationFrame(lauf); lauf = null; } }
+
+  function starte(name, animiert) {
+    var i;
+    stoppe();
+    modus = modi[name];
+    hero.setAttribute('data-saison', name);
+    $('titel-1').textContent = modus.titel;
+    $('titel-zusatz').textContent = modus.zusatz;
+    $('aussen').textContent = modus.aussen;
+    regler.min = modus.min;
+    regler.max = modus.max;
+    for (i = 0; i < saisonKnoepfe.length; i++) {
+      saisonKnoepfe[i].setAttribute('aria-pressed', String(saisonKnoepfe[i].getAttribute('data-saison') === name));
+    }
+    // Leitungen neu zeichnen lassen
+    for (i = 0; i < rohre.length; i++) { rohre[i].style.animation = 'none'; }
+    void hero.offsetWidth;
+    for (i = 0; i < rohre.length; i++) { rohre[i].style.animation = ''; }
+
+    if (!animiert) { regler.value = modus.ziel; setze(modus.ziel); return; }
+    var beginn = null, von = modus.start, bis = modus.ziel;
+    regler.value = von;
+    setze(von);
+    var schritt = function (zeit) {
+      if (beginn === null) { beginn = zeit; }
+      var p = Math.max(0, Math.min(1, (zeit - beginn - 700) / 2600));
+      var t = von + (bis - von) * (1 - Math.pow(1 - p, 3));
+      setze(t);
+      regler.value = Math.round(t);
+      lauf = p < 1 ? requestAnimationFrame(schritt) : null;
+    };
+    lauf = requestAnimationFrame(schritt);
+  }
+
+  regler.addEventListener('input', function () { stoppe(); setze(Number(regler.value)); });
+  for (var k = 0; k < saisonKnoepfe.length; k++) {
+    saisonKnoepfe[k].addEventListener('click', function () { starte(this.getAttribute('data-saison'), !ruhig); });
+  }
+
+  // Schnee für die Winterszene
+  var schnee = $('schnee'), ns = 'http://www.w3.org/2000/svg';
+  for (var n = 0; n < 110; n++) {
+    var f = document.createElementNS(ns, 'circle');
+    f.setAttribute('class', 'flocke');
+    f.setAttribute('cx', (-1500 + Math.random() * 2500).toFixed(0));
+    f.setAttribute('r', (1 + Math.random() * 1.6).toFixed(1));
+    if (ruhig) {
+      f.setAttribute('cy', (-250 + Math.random() * 660).toFixed(0));
+    } else {
+      f.setAttribute('cy', 0);
+      f.style.animationDuration = (10 + Math.random() * 10).toFixed(1) + 's';
+      f.style.animationDelay = (-Math.random() * 20).toFixed(1) + 's';
+    }
+    schnee.appendChild(f);
+  }
+
+  // Von Mai bis September startet die Seite mit der Sommerszene.
+  var monat = new Date().getMonth();
+  starte(monat >= 4 && monat <= 8 ? 'sommer' : 'winter', !ruhig);
+
+  /* ---------- Menü auf dem Handy ---------- */
+  var kopf = $('kopf'), menueKnopf = $('menue-knopf');
+  function menue(offen) {
+    kopf.classList.toggle('offen', offen);
+    menueKnopf.setAttribute('aria-expanded', String(offen));
+  }
+  menueKnopf.addEventListener('click', function () { menue(!kopf.classList.contains('offen')); });
+  $('menue').addEventListener('click', function (e) { if (e.target.closest('a')) { menue(false); } });
+  document.addEventListener('keydown', function (e) { if (e.key === 'Escape') { menue(false); } });
+
+  /* ---------- Sparrechner: laufende Kosten heute gegen Wärmepumpe ---------- */
+  var rechner = $('rechner');
+  // Die Preise kommen aus dem Block SPARRECHNER ganz oben in dieser Datei.
+  var werte = window.SPARRECHNER;
+  var preis = { gas: werte.gas / 100, oel: werte.heizoel / 100 };   // Euro je kWh
+  var heute = { gas: 'Heute mit Gas', oel: 'Heute mit Öl' };
+  var strom = werte.waermepumpenstrom / 100;                        // Euro je kWh
+  function cent(zahl) { return Number(zahl).toLocaleString('de-DE'); }
+  $('preis-stand').textContent = werte.stand;
+  $('preis-gas').textContent = cent(werte.gas);
+  $('preis-oel').textContent = cent(werte.heizoel);
+  $('preis-strom').textContent = cent(werte.waermepumpenstrom);
+  var kessel = 0.9;                            // Wirkungsgrad der alten Heizung
+  function euro(zahl) { return zahl.toLocaleString('de-DE') + ' €'; }
+  function rechne() {
+    var b = rechner.brennstoff.value;
+    var kosten = Number(rechner.kosten.value);
+    var jaz = Number(rechner.haus.value);
+    var neu = Math.round(kosten / preis[b] * kessel / jaz * strom / 10) * 10;
+    $('kosten-wert').textContent = euro(kosten);
+    $('ersparnis').textContent = euro(kosten - neu);
+    $('ersparnis').setAttribute('data-wert', kosten - neu);
+    $('alt-name').textContent = heute[b];
+    $('alt-wert').textContent = euro(kosten);
+    $('neu-wert').textContent = euro(neu);
+    $('alt-balken').style.width = (kosten / 60) + '%';
+    $('neu-balken').style.width = (neu / 60) + '%';
+  }
+  var zaehlt = null;
+  rechner.addEventListener('input', function () {
+    if (zaehlt) { cancelAnimationFrame(zaehlt); zaehlt = null; }
+    rechne();
+  });
+  rechner.addEventListener('submit', function (e) { e.preventDefault(); });
+  rechne();
+
+  /* ---------- Vorher-Nachher-Vergleich im Bad ---------- */
+  $('vergleich-regler').addEventListener('input', function () {
+    $('vergleich').style.setProperty('--pos', this.value + '%');
+  });
+
+  /* ---------- Knöpfe, die im Formular das Thema vorwählen ---------- */
+  var themaKnoepfe = document.querySelectorAll('[data-thema]');
+  for (var j = 0; j < themaKnoepfe.length; j++) {
+    themaKnoepfe[j].addEventListener('click', function () { $('thema').value = this.getAttribute('data-thema'); });
+  }
+
+  /* ---------- Anfrageformular ---------- */
+  // Im Entwurf übergibt das Formular die Anfrage an das E-Mail-Programm des Besuchers.
+  // Beim Start der Seite wird es an den Mailversand des Servers angeschlossen.
+  var form = $('anfrage'), meldung = $('meldung');
+  function melde(text, gut) {
+    meldung.textContent = text;
+    meldung.classList.toggle('gut', !!gut);
+    meldung.hidden = false;
+  }
+  form.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var feld = form.elements;
+    var email = feld.email.value.trim();
+    var nachricht = feld.nachricht.value.trim();
+    if (!email || email.indexOf('@') < 1) {
+      melde('Bitte geben Sie eine E-Mail-Adresse an, damit wir Ihnen antworten können.');
+      feld.email.focus();
+      return;
+    }
+    if (!nachricht) {
+      melde('Bitte schreiben Sie kurz, worum es geht.');
+      feld.nachricht.focus();
+      return;
+    }
+    if (!feld.einwilligung.checked) {
+      melde('Bitte bestätigen Sie die Einwilligung, bevor Sie die Anfrage senden.');
+      return;
+    }
+    var zeilen = [
+      'Thema: ' + feld.thema.value,
+      'Name: ' + (feld.name.value.trim() || '-'),
+      'Telefon: ' + (feld.telefon.value.trim() || '-'),
+      'E-Mail: ' + email,
+      '',
+      nachricht
+    ];
+    var adresse = 'mailto:info@dtec-os.de'
+      + '?subject=' + encodeURIComponent('Anfrage über die Website: ' + feld.thema.value)
+      + '&body=' + encodeURIComponent(zeilen.join('\n'));
+    melde('Ihr E-Mail-Programm öffnet sich mit der fertigen Anfrage. Bitte klicken Sie dort auf Senden.', true);
+    window.location.href = adresse;
+  });
+
+  /* ---------- Fortschrittslinie unter der Kopfzeile ---------- */
+  var linie = $('fortschritt'), wartet = false;
+  function fortschritt() {
+    wartet = false;
+    var hoehe = document.documentElement.scrollHeight - window.innerHeight;
+    var anteil = hoehe > 0 ? Math.max(0, Math.min(1, window.scrollY / hoehe)) : 0;
+    linie.style.clipPath = 'inset(0 ' + ((1 - anteil) * 100).toFixed(2) + '% 0 0)';
+  }
+  function fortschrittBald() { if (!wartet) { wartet = true; requestAnimationFrame(fortschritt); } }
+  window.addEventListener('scroll', fortschrittBald, { passive: true });
+  window.addEventListener('resize', fortschrittBald);
+  window.addEventListener('hashchange', fortschrittBald);
+  fortschritt();
+
+  /* ---------- Bewegung beim Scrollen ---------- */
+  if (!ruhig && 'IntersectionObserver' in window) {
+    document.documentElement.classList.add('animiert');
+
+    // Zeichnungen der Leistungen zeichnen sich selbst
+    var striche = document.querySelectorAll('.gruppe .zeichen *');
+    for (var a = 0; a < striche.length; a++) { striche[a].setAttribute('pathLength', '1'); }
+
+    // Ersparnis zählt hoch, Balken wachsen
+    var ergebnis = document.querySelector('.ergebnis');
+    ergebnis.classList.add('erst');
+    $('alt-balken').style.width = '0%';
+    $('neu-balken').style.width = '0%';
+    $('ersparnis').textContent = euro(0);
+    var zaehleHoch = function () {
+      rechne();
+      var ziel = Number($('ersparnis').getAttribute('data-wert')), beginn = null;
+      $('ersparnis').textContent = euro(0);
+      var schritt = function (zeit) {
+        if (beginn === null) { beginn = zeit; }
+        var p = Math.min(1, (zeit - beginn) / 1000);
+        $('ersparnis').textContent = euro(Math.round(ziel * (1 - Math.pow(1 - p, 3)) / 10) * 10);
+        zaehlt = p < 1 ? requestAnimationFrame(schritt) : null;
+      };
+      zaehlt = requestAnimationFrame(schritt);
+      setTimeout(function () { ergebnis.classList.remove('erst'); }, 1300);
+    };
+
+    // Der Vorher-Nachher-Griff winkt einmal, damit man ihn als Regler erkennt
+    var wink = function () {
+      var feld = $('vergleich'), griff = $('vergleich-regler'), beginn = null, bild = null;
+      var ab = function () { if (bild) { cancelAnimationFrame(bild); bild = null; } };
+      griff.addEventListener('pointerdown', ab);
+      griff.addEventListener('keydown', ab);
+      var schritt = function (zeit) {
+        if (beginn === null) { beginn = zeit; }
+        var p = Math.max(0, Math.min(1, (zeit - beginn - 500) / 1600));
+        var pos = 50 + 16 * Math.sin(2 * Math.PI * p);
+        feld.style.setProperty('--pos', pos.toFixed(1) + '%');
+        griff.value = Math.round(pos);
+        bild = p < 1 ? requestAnimationFrame(schritt) : null;
+      };
+      bild = requestAnimationFrame(schritt);
+    };
+
+    var ziele = document.querySelectorAll(
+      '.notdienst .innen > *, main .abschnitt h2, main .abschnitt .einleitung, .gruppe, .gruppe li, .partner, ' +
+      '.eingabe, .ergebnis, .rechner-hinweis, .haken li, #bad .knopf, .vergleich, .schritte li, ' +
+      '.ueber .fliess, .fakten, .ueber .platzhalter, .projekte .platzhalter, .stimmen .platzhalter, ' +
+      '#fragen .knopf, .faq-liste details, .faq-liste .platzhalter, .wege li, .formular');
+    var waechter = new IntersectionObserver(function (eintraege) {
+      eintraege.forEach(function (eintrag) {
+        if (!eintrag.isIntersecting) { return; }
+        var el = eintrag.target;
+        el.classList.add('da');
+        waechter.unobserve(el);
+        if (el === ergebnis) { zaehleHoch(); }
+        if (el.id === 'vergleich') { wink(); }
+      });
+    }, { threshold: 0.15, rootMargin: '0px 0px -6% 0px' });
+
+    for (var z = 0; z < ziele.length; z++) {
+      var el = ziele[z], platz = 0, davor = el.previousElementSibling;
+      while (davor) { if (davor.classList.contains('zeig')) { platz++; } davor = davor.previousElementSibling; }
+      var verz = el.matches('.schritte li') ? platz * 0.4 : Math.min(platz, 5) * 0.09;
+      el.style.setProperty('--verz', verz.toFixed(2) + 's');
+      el.classList.add('zeig');
+      waechter.observe(el);
+    }
+  }
+})();
+</script>
+</body>
+</html>
